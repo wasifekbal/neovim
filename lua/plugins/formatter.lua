@@ -1,74 +1,74 @@
 local function config()
-    require("conform").setup({
-        formatters_by_ft = {
-            lua = { "stylua" },
+  require("conform").setup({
+    formatters_by_ft = {
+      lua = { "stylua" },
 
-            python = {
-                "ruff_organize_imports",
-                "ruff_format",
-            },
+      python = {
+        "ruff_organize_imports",
+        "ruff_format",
+      },
 
-            javascript = { "prettier" },
-            javascriptreact = { "prettier" },
-            typescript = { "prettier" },
-            typescriptreact = { "prettier" },
+      javascript = { "prettier" },
+      javascriptreact = { "prettier" },
+      typescript = { "prettier" },
+      typescriptreact = { "prettier" },
 
-            vue = { "prettier" },
+      vue = { "prettier" },
 
-            json = { "prettier" },
+      json = { "prettier" },
 
-            css = { "prettier" },
-            html = { "prettier" },
-            markdown = { "prettier" },
+      css = { "prettier" },
+      html = { "prettier" },
+      markdown = { "prettier" },
 
-            bash = { "shfmt" },
-            sh = { "shfmt" },
+      bash = { "shfmt" },
+      sh = { "shfmt" },
 
-            yaml = { "yamlfmt" },
+      yaml = { "yamlfmt" },
 
-            java = { "clang-format" },
-            c = { "clang-format" },
-            cpp = { "clang-format" },
+      java = { "clang-format" },
+      c = { "clang-format" },
+      cpp = { "clang-format" },
+    },
+
+    formatters = {
+      stylua = {
+        prepend_args = {
+          "--indent-width",
+          "2",
+          "--indent-type",
+          "Spaces",
         },
+      },
 
-        formatters = {
-            stylua = {
-                prepend_args = {
-                    "--indent-width",
-                    "4",
-                    "--indent-type",
-                    "Spaces",
-                },
-            },
-
-            prettier = {
-                prepend_args = {
-                    "--tab-width",
-                    "4",
-                    "--arrow-parens",
-                    "always",
-                    "--trailing-comma",
-                    "es5",
-                },
-            },
-
-            shfmt = {
-                prepend_args = {
-                    "-i",
-                    "4",
-                },
-            },
+      prettier = {
+        prepend_args = {
+          "--tab-width",
+          "2",
+          "--arrow-parens",
+          "always",
+          "--trailing-comma",
+          "es5",
         },
+      },
 
-        --[[ format_on_save = { ]]
-        --[[     timeout_ms = 3000, ]]
-        --[[     lsp_fallback = true, ]]
-        --[[ }, ]]
-    })
+      shfmt = {
+        prepend_args = {
+          "-i",
+          "2",
+        },
+      },
+    },
+
+    format_on_save = {
+      timeout_ms = 2000,
+      lsp_fallback = true,
+    },
+  })
 end
 
 return {
-    "stevearc/conform.nvim",
-    event = { "BufWritePre" },
-    config = config,
+  "stevearc/conform.nvim",
+  event = { "BufWritePre" },
+  config = config,
 }

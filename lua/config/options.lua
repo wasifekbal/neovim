@@ -1,9 +1,9 @@
 -- :help options
 
 local options = {
-    tabstop = 4, -- insert 4 spaces for a tab
-    softtabstop = 4,
-    shiftwidth = 4, -- the number of spaces inserted for each indentation
+    tabstop = 2, -- insert 4 spaces for a tab
+    softtabstop = 2,
+    shiftwidth = 2, -- the number of spaces inserted for each indentation
     expandtab = true, -- convert tabs to spaces
     smartcase = true, -- smart case
     wrap = false, -- display lines as one long line
