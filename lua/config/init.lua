@@ -13,7 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("config.globals")
 require("config.options")
-require("config.keymaps")
+require("config.hot_reload").load_keymaps()
 
 local opt = {
     defaults = {
@@ -41,3 +41,4 @@ local opt = {
 
 require("lazy").setup("plugins", opt)
 require("config.autocmds")
+require("config.hot_reload").setup()

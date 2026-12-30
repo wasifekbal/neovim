@@ -5,6 +5,20 @@ local opts = { noremap = true, silent = true }
 -- Shorten function name
 local keymap = vim.api.nvim_set_keymap
 
+local function after_scroll(action)
+  local ok, animate = pcall(require, "mini.animate")
+  if ok then
+    animate.execute_after("scroll", action)
+  else
+    action()
+  end
+end
+
+local function normal_with_count(keys)
+  local count = vim.v.count
+  vim.cmd("normal! " .. (count > 0 and tostring(count) or "") .. keys)
+end
+
 --Remap space as leader key
 keymap("", "<Space>", "<Nop>", opts)
 
@@ -29,8 +43,18 @@ keymap("n", "<F4>", ":set wrap!<CR>", { silent = true })
 keymap("i", "<F4>", "<C-O>:set wrap!<CR>", { silent = true })
 
 -- Vertically center next search.
-keymap("n", "n", "nzz", { silent = true })
-keymap("n", "N", "Nzz", { silent = true })
+vim.keymap.set("n", "n", function()
+  normal_with_count("n")
+  after_scroll(function()
+    vim.cmd("normal! zz")
+  end)
+end, { silent = true })
+vim.keymap.set("n", "N", function()
+  normal_with_count("N")
+  after_scroll(function()
+    vim.cmd("normal! zz")
+  end)
+end, { silent = true })
 
 -- not to store in reg.
 keymap("n", "x", '"_x', opts)
@@ -38,8 +62,18 @@ keymap("n", "x", '"_x', opts)
 -- Select all
 keymap("n", "<leader>a", "gg<S-v>G", opts)
 
-keymap("n", "<C-d>", "<C-d>zz", opts)
-keymap("n", "<C-u>", "<C-u>zz", opts)
+vim.keymap.set("n", "<C-d>", function()
+  normal_with_count(string.char(4))
+  after_scroll(function()
+    vim.cmd("normal! zz")
+  end)
+end, { silent = true })
+vim.keymap.set("n", "<C-u>", function()
+  normal_with_count(string.char(21))
+  after_scroll(function()
+    vim.cmd("normal! zz")
+  end)
+end, { silent = true })
 
 -- Normal --
 -- New empty buffer.
@@ -95,10 +129,10 @@ keymap("n", "<A->>", ":BufferLineMoveNext<CR>", opts)
 
 -- formatter
 vim.keymap.set({ "n", "v", "i" }, "<F8>", function()
-    require("conform").format({
-        async = true,
-        lsp_fallback = true,
-    })
+  require("conform").format({
+    async = true,
+    lsp_fallback = true,
+  })
 end, { desc = "Format file or range" })
 
 -- gitsigns

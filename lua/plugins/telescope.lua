@@ -145,7 +145,7 @@ local keys = {
 
 return {
     "nvim-telescope/telescope.nvim",
-    tag = "0.1.4",
+    version = "*",
     lazy = true,
     dependencies = {
         "nvim-lua/plenary.nvim",
